@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>도란 POP · pockymonn 專屬對話典藏</title>
+<title>도란 POP · pockymonn 專屬圖文典藏</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -23,7 +23,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
 
 .pop-home{max-width:500px;height:100dvh;margin:auto;padding:max(42px,env(safe-area-inset-top)) clamp(20px,6vw,36px) max(28px,env(safe-area-inset-bottom));overflow:auto;background:#fff;color:#20251f;font-family:var(--ui-font)}
 .home-heading{display:flex;align-items:center;gap:13px;margin-bottom:28px;color:#20251f}
-.avatar-badge{width:52px;height:52px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-border);display:grid;place-items:center;font-size:26px;flex:none}
+.avatar-img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid var(--accent-border);background:var(--accent-soft);flex:none}
 .home-heading h1{margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em}
 .home-heading small{display:block;font-size:13px;color:#596358;margin-top:3px}
 .home-entry{max-width:460px}
@@ -37,7 +37,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
 .phone{max-width:500px;margin:auto;height:100dvh;display:flex;flex-direction:column;position:relative;background:#fff;color:#191919;box-shadow:0 0 24px rgba(0,0,0,.05)}
 .bar{position:relative;flex:none;padding:env(safe-area-inset-top) 8px 0;background:#fff;border-bottom:1px solid #e9ece7;font-family:var(--ui-font)}
 .nav{height:64px;display:grid;grid-template-columns:minmax(88px,1fr) auto minmax(88px,1fr);align-items:center;gap:4px}
-.nav-profile{justify-self:start;width:42px;height:42px;margin-left:4px;padding:0;border:1px solid var(--accent-border);border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
+.nav-profile{justify-self:start;width:42px;height:42px;margin-left:4px;padding:0;border:1px solid var(--accent-border);border-radius:50%;background:var(--accent-soft);overflow:hidden}
+.nav-profile img{width:100%;height:100%;object-fit:cover;display:block}
 .site-title{border:0;background:transparent;padding:4px;text-align:center;color:#20251f;line-height:1.1}
 .site-title strong{display:block;font-size:19px;font-weight:600}
 .site-title small{display:block;font-size:12px;margin-top:3px;color:#596358}
@@ -53,7 +54,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
 .date span{background:#f1f1f1;border-radius:20px;padding:4px 12px;color:#454545}
 
 .group{position:relative;padding-left:38px;margin:0 0 14px}
-.avatar{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--accent-border);background:var(--accent-soft);display:grid;place-items:center;font-size:15px}
+.avatar{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--accent-border);background:var(--accent-soft);object-fit:cover}
 .meta{display:flex;align-items:center;gap:4px;font-size:12px;line-height:18px;color:#383838;margin-bottom:5px}
 .badge{height:13px;width:13px;fill:#2D5A27}
 .meta time{margin-left:3px;color:#777}
@@ -62,7 +63,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
 .reply{padding:10px 13px}
 .reply strong{font-weight:600;font-size:12px;display:block;line-height:18px;color:#484848}
 .quote{display:block;color:#626262;font-size:12.5px;line-height:18px;margin-bottom:6px;white-space:pre-wrap;border-left:2px solid #ccc;padding-left:8px}
-.media-tag{display:inline-flex;align-items:center;gap:6px;background:#e8ece5;color:#2D5A27;font-size:13px;padding:6px 11px;border-radius:12px;margin-bottom:4px;font-weight:500}
+
+.photo-btn{padding:0;background:none;border:0;display:block;max-width:85%;margin-bottom:4px;border-radius:16px;overflow:hidden}
+.photo-btn img{display:block;max-width:100%;max-height:340px;border-radius:16px;object-fit:cover;border:1px solid #e6e8e4}
 
 .my-group{display:flex;flex-direction:column;align-items:flex-end;margin:0 0 14px;padding-left:36px}
 .my-meta{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#666;margin-bottom:4px}
@@ -85,19 +88,29 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
 .zh-pill[aria-pressed="false"]{background:#f4f4f4;border-color:#ddd;color:#666}
 
 .sheet{border:0;border-radius:21px;padding:22px;width:min(90vw,400px);background:#fff;color:#1A1C19;font-family:var(--ui-font);font-size:15px}
-.sheet::backdrop{background:#0007}
+.sheet::backdrop,#viewer::backdrop{background:#0008}
 .sheet h1{font-size:19px;line-height:1.3;margin:0 0 12px;color:#20251f;padding-right:36px}
 .sheet p{font-size:14px;color:#666;margin:0 0 14px}
 .sheet input{width:100%;border:1px solid #e1e5df;background:#f7f8f6;border-radius:9px;padding:10px 12px;font-size:15px;min-height:42px}
 .sheet .menu{display:block;border:0;background:none;width:100%;padding:13px 0;text-align:left;border-bottom:1px solid #eee;font-size:15px}
 .sheet .menu:hover,.search-result:hover{background:#EDF1E8}
-.sheet .close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#f2f4f1;color:#3f4c3e;font:20px/1 system-ui}
+.sheet .close,#viewer .close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#f2f4f1;color:#3f4c3e;font:20px/1 system-ui}
 .pop-bottom-sheet{width:min(100%,500px);max-width:100%;margin:auto auto 0;border-radius:22px 22px 0 0;padding:14px 20px 26px}
 .sheet-handle{width:38px;height:4px;background:#cecece;border-radius:12px;margin:0 auto 14px}
 .profile-card{text-align:center;margin:8px 0 18px}
-.profile-card .avatar-badge{margin:0 auto;width:64px;height:64px;font-size:32px}
+.profile-card .avatar-img{margin:0 auto;width:68px;height:68px}
 .profile-card h1{font-size:18px;margin:8px 0 2px;padding:0;text-align:center}
 .profile-card small{color:#696969;font-size:12.5px}
+
+#viewer{padding:0;border:0;max-width:100vw;width:100vw;height:100dvh;max-height:100dvh;background:#111;color:white}
+#viewer .close{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;background:#333;color:#fff;z-index:5}
+#viewerContent{height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
+#viewerContent img{max-width:100%;max-height:92dvh;object-fit:contain;border-radius:8px}
+
+#galleryDialog{width:min(95vw,480px);max-height:85dvh}
+#galleryGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-height:60dvh;overflow:auto}
+#galleryGrid button{padding:0;border:0;background:#eee;aspect-ratio:1;overflow:hidden;border-radius:4px}
+#galleryGrid img{width:100%;height:100%;object-fit:cover;display:block}
 
 .calnav{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
 .calnav button{border:0;background:none;font-size:24px;padding:0 10px;color:var(--accent)}
@@ -124,9 +137,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
 
 <main class="pop-home" id="home">
   <header class="home-heading">
-    <div class="avatar-badge">🐿️</div>
+    <img class="avatar-img" src="IMG_6981.JPG" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23EDF1E8%22/><text x=%2250%22 y=%2264%22 font-size=%2248%22 text-anchor=%22middle%22>🐿️</text></svg>'" alt="최현준임">
     <div>
-      <h1>도란 POP · 完整典藏</h1>
+      <h1>도란 POP · 完整圖文典藏</h1>
       <small>최현준임 × pockymonn 專屬對話回憶錄</small>
     </div>
   </header>
@@ -134,7 +147,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
     <form id="nameForm">
       <label for="name">我的暱稱</label>
       <input id="name" autocomplete="off" required maxlength="24" value="pockymonn" placeholder="輸入在 POP 中顯示的暱稱">
-      <button class="primary" type="submit">進入完整對話錄（2025.01 — 2026.11）</button>
+      <button class="primary" type="submit">進入完整圖文對話錄（2025.01 — 2026.11）</button>
     </form>
     <button class="primary" type="button" id="resumeReading" hidden>從上次閱讀位置繼續</button>
     <button class="quiet-button" id="homeHearts" type="button">♡ 查看收藏的愛心對話</button>
@@ -144,10 +157,12 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
 <div class="phone" id="phone" hidden>
   <header class="bar">
     <div class="nav">
-      <button class="nav-profile" id="profile" aria-label="個人資料與設定">🐿️</button>
+      <button class="nav-profile" id="profile" aria-label="個人資料與設定">
+        <img src="IMG_6981.JPG" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23EDF1E8%22/><text x=%2250%22 y=%2264%22 font-size=%2248%22 text-anchor=%22middle%22>🐿️</text></svg>'" alt="">
+      </button>
       <button class="site-title" id="goHome" type="button" aria-label="返回首頁">
         <strong>최현준임</strong>
-        <small>함께한지 688일 · 完整雙向典藏</small>
+        <small>함께한지 688일 · 完整圖文典藏</small>
       </button>
       <div class="nav-tools">
         <button id="openSearch" type="button" aria-label="搜尋對話">
@@ -164,7 +179,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
 
   <footer class="bottom">
     <div class="bottom-bar">
-      <div class="compose-fake">2025.01.08 — 2026.11.18 完整封存</div>
+      <div class="compose-fake">點擊照片可放大檢視 · 2025.01 — 2026.11</div>
       <button class="zh-pill" id="toggleZhBtn" type="button" aria-pressed="true">繁中翻譯：開</button>
     </div>
   </footer>
@@ -174,15 +189,22 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
   <div class="sheet-handle"></div>
   <button class="close" data-close="settings" aria-label="關閉">×</button>
   <div class="profile-card">
-    <div class="avatar-badge">🐿️</div>
+    <img class="avatar-img" src="IMG_6981.JPG" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23EDF1E8%22/><text x=%2250%22 y=%2264%22 font-size=%2248%22 text-anchor=%22middle%22>🐿️</text></svg>'" alt="">
     <h1>최현준임 (Doran)</h1>
-    <small>2025.01.08 POP 開通至今完整紀錄</small>
+    <small>2025.01.08 POP 開通至今完整圖文紀錄</small>
   </div>
+  <button class="menu" id="openGalleryBtn">🖼️ 瀏覽全部相簿照片</button>
   <button class="menu" id="changeName">更改我的暱稱</button>
   <button class="menu" id="openHearts">♡ 愛心收藏夾</button>
   <button class="menu" id="filterModeBtn">切換顯示：目前顯示全部對話（點此只看我的互動）</button>
   <button class="menu" id="jumpFirst">跳轉至 POP 第一天 (2025年1月8日)</button>
   <button class="menu" id="jumpLast">跳轉至最新對話 (2026年11月)</button>
+</dialog>
+
+<dialog class="sheet" id="galleryDialog">
+  <button class="close" data-close="galleryDialog" aria-label="關閉">×</button>
+  <h1>🖼️ 全部相簿照片</h1>
+  <div id="galleryGrid"></div>
 </dialog>
 
 <dialog class="sheet" id="dates">
@@ -215,8 +237,32 @@ button:focus-visible,input:focus-visible{outline:2px solid #2D5A27;outline-offse
   <div id="heartList"></div>
 </dialog>
 
+<dialog id="viewer">
+  <button class="close" data-close="viewer" aria-label="關閉">×</button>
+  <div id="viewerContent"></div>
+</dialog>
+
 <script>
-// 獨立內建完整資料庫（包含 2025/01/08 起所有 Doran 訊息 ＋ 你的所有專屬回覆 ＋ 繁體中文翻譯）
+const AVATAR_FILE = "IMG_6981.JPG";
+const FALLBACK_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23EDF1E8'/><text x='50' y='64' font-size='48' text-anchor='middle'>🐿️</text></svg>";
+
+// 所有相簿照片清單（大寫 .JPG）
+const ALL_PHOTOS = [
+  "IMG_6913.JPG","IMG_6914.JPG","IMG_6915.JPG","IMG_6916.JPG","IMG_6917.JPG","IMG_6918.JPG","IMG_6919.JPG","IMG_6920.JPG",
+  "IMG_6921.JPG","IMG_6922.JPG","IMG_6923.JPG","IMG_6924.JPG","IMG_6925.JPG","IMG_6926.JPG","IMG_6927.JPG","IMG_6928.JPG",
+  "IMG_6929.JPG","IMG_6930.JPG","IMG_6931.JPG","IMG_6932.JPG","IMG_6933.JPG","IMG_6934.JPG","IMG_6935.JPG","IMG_6936.JPG",
+  "IMG_6937.JPG","IMG_6938.JPG","IMG_6939.JPG","IMG_6940.JPG","IMG_6941.JPG","IMG_6942.JPG","IMG_6943.JPG","IMG_6944.JPG",
+  "IMG_6945.JPG","IMG_6946.JPG","IMG_6947.JPG","IMG_6948.JPG","IMG_6949.JPG","IMG_6950.JPG","IMG_6951.JPG","IMG_6952.JPG",
+  "IMG_6953.JPG","IMG_6954.JPG","IMG_6955.JPG","IMG_6956.JPG","IMG_6957.JPG","IMG_6958.JPG","IMG_6959.JPG","IMG_6960.JPG",
+  "IMG_6961.JPG","IMG_6962.JPG","IMG_6963.JPG","IMG_6964.JPG","IMG_6965.JPG","IMG_6966.JPG","IMG_6967.JPG","IMG_6968.JPG",
+  "IMG_6969.JPG","IMG_6970.JPG","IMG_6973.JPG","IMG_6974.JPG","IMG_6975.JPG","IMG_6976.JPG","IMG_6977.JPG","IMG_6978.JPG",
+  "IMG_6979.JPG","IMG_6980.JPG","IMG_6981.JPG","IMG_6985.JPG","IMG_6986.JPG","IMG_6987.JPG","IMG_6995.JPG","IMG_6996.JPG",
+  "IMG_6997.JPG","IMG_6998.JPG","IMG_6999.JPG","IMG_7001.JPG","IMG_7002.JPG","IMG_7003.JPG","IMG_7004.JPG","IMG_7005.JPG",
+  "IMG_7006.JPG","IMG_7007.JPG","IMG_7008.JPG","IMG_7010.JPG","IMG_7011.JPG","IMG_7012.JPG","IMG_7013.JPG","IMG_7014.JPG",
+  "IMG_7015.JPG","IMG_7016.JPG","IMG_7017.JPG","IMG_7018.JPG","IMG_7019.JPG","IMG_3123.JPG"
+];
+
+// 完整雙向對話 ＋ 精準圖片配對（大寫 .JPG）＋ 繁體中文翻譯
 const CHAT_DATA = [
   {
     date: "2025년 1월 8일 수요일 (POP 開通首日)",
@@ -249,7 +295,8 @@ const CHAT_DATA = [
     iso: "2025-01-20",
     rows: [
       { sender: "doran", time: "오후 4:32", items: [
-        { type: "text", ko: "머리 길어서 좀 자르고\n이제 밥 먹어야지 ^_^", zh: "頭髮變長了所以修剪了一下\n現在要去吃飯啦 ^_^" }
+        { type: "photo", src: "IMG_6929.JPG" },
+        { type: "text", ko: "다시 보는데 옷이 다했다..\n머리 길어서 좀 자르고 이제 밥 먹어야지 ^_^", zh: "再看一次果然是衣服撐起了全部..\n頭髮變長了所以修剪了一下，現在要去吃飯啦 ^_^" }
       ]},
       { sender: "me", time: "오전 12:23", items: [
         { type: "text", ko: "다음 경기 전에 생방에서 볼 수 있어서 반갑네요", zh: "在下一場比賽前能在直播裡看到你真是太開心了" },
@@ -270,25 +317,20 @@ const CHAT_DATA = [
       { sender: "me", time: "오후 10:46", items: [
         { type: "text", ko: "일요일에 경기가 니가 있겠지 🥺🥺", zh: "星期天的比賽你也會上場吧 🥺🥺" },
         { type: "text", ko: "제발", zh: "拜託了" }
+      ]},
+      { sender: "doran", time: "오후 11:16", items: [
+        { type: "photo", src: "IMG_6958.JPG" },
+        { type: "text", ko: "막 도착해서 밥먹었다 ㅎㅎ 존밤되구 주말 잘 보내 !!", zh: "剛到就吃飯了 哈哈 祝大家有個美好的夜晚，週末愉快！！" }
       ]}
     ]
   },
   {
-    date: "2025년 1월 25일 토요일",
+    date: "2025년 1월 25일 ~ 1월 26일",
     iso: "2025-01-25",
     rows: [
-      { sender: "doran", time: "오후 11:17", items: [
-        { type: "text", ko: "막 도착해서 밥먹었다 ㅎㅎ\n존밤되구 주말 잘 보내 !!", zh: "剛到就吃飯了 哈哈\n祝大家有個美好的夜晚，週末愉快！！" }
-      ]},
       { sender: "me", time: "오전 11:50", items: [
         { type: "text", ko: "맞다나 오늘 데이식스 콘서트 갈 거야. 😊😊😊", zh: "對了，我今天要去看 DAY6 的演唱會喔。😊😊😊" }
-      ]}
-    ]
-  },
-  {
-    date: "2025년 1월 26일 일요일",
-    iso: "2025-01-26",
-    rows: [
+      ]},
       { sender: "me", time: "오후 1:31", items: [
         { type: "text", ko: "오늘 경기 화이팅！！", zh: "今天的比賽加油！！" }
       ]},
@@ -298,29 +340,17 @@ const CHAT_DATA = [
     ]
   },
   {
-    date: "2025년 1월 29일 ~ 2월 1일",
+    date: "2025년 2월 1일 ~ 2월 2일",
     iso: "2025-02-01",
     rows: [
-      { sender: "doran", time: "오후 6:10", items: [
-        { type: "text", ko: "어제 본가 내려왔는데 잠이 쏟아져서 푹 쉬었다 ㅎㅎ 가족들이랑 밥 먹고 영화보려구! {이름} 연휴때 머해?", zh: "昨天回老家後睏意襲來，好好休息了一番 哈哈 打算跟家人吃飯看電影！{이름} 連假都在做什麼呢？" }
-      ]},
       { sender: "me", time: "오후 12:42", items: [
-        { type: "text", ko: "아자 아자 아자", zh: "加油 加油 加油" },
-        { type: "text", ko: "할 수 있어\n화이팅", zh: "你可以做到的\n加油" }
+        { type: "text", ko: "아자 아자 아자\n할 수 있어 화이팅", zh: "加油 加油 加油\n你可以做到的 加油" }
       ]},
       { sender: "me", time: "오후 8:11", items: [
         { type: "text", ko: "Good game today !", zh: "今天打了一場好比賽！" }
-      ]}
-    ]
-  },
-  {
-    date: "2025년 2월 2일 일요일",
-    iso: "2025-02-02",
-    rows: [
+      ]},
       { sender: "doran", time: "오후 9:20", items: [
-        { type: "text", ko: "{이름}! 일주일 고생해따\n자고 일어나서 또 월요일 시작해야지~", zh: "{이름}！這禮拜辛苦啦\n睡一覺醒來又要開始新的星期一囉~" },
-        { type: "text", ko: "아 어제 쇄골이 봤어?\n긁은게 아니라 마사지 한건데 억울해따", zh: "啊 昨天看到鎖骨那幕了嗎？\n不是抓癢是在按摩，覺得好冤枉啊" },
-        { type: "text", ko: "어뭐야 쇄골이가 아니라 쇄골 ..", zh: "哎呀什麼啊 不是鎖骨君是鎖骨啦.." }
+        { type: "text", ko: "{이름}! 일주일 고생해따 자고 일어나서 또 월요일 시작해야지~\n아 어제 쇄골이 봤어? 긁은게 아니라 마사지 한건데 억울해따", zh: "{이름}！這禮拜辛苦啦 睡一覺醒來又要開始新的星期一囉~\n啊 昨天看到鎖骨那幕了嗎？不是抓癢是在按摩，覺得好冤枉啊" }
       ]},
       { sender: "me", time: "오후 9:40", items: [
         { type: "text", ko: "ㅋㅋㅋ", zh: "哈哈哈" }
@@ -332,7 +362,7 @@ const CHAT_DATA = [
     iso: "2025-02-08",
     rows: [
       { sender: "doran", time: "오후 8:20", items: [
-        { type: "media", label: "📷 Doran 餐廳自拍照" }
+        { type: "photo", src: "IMG_6918.JPG" }
       ]},
       { sender: "me", time: "오후 8:20", items: [
         { type: "text", ko: "오 셀카~", zh: "喔 自拍~" }
@@ -350,18 +380,13 @@ const CHAT_DATA = [
     iso: "2025-02-13",
     rows: [
       { sender: "me", time: "오전 11:16", items: [
-        { type: "text", ko: "현준이 할 수 있어", zh: "炫竣你可以的" },
-        { type: "text", ko: "Gogogogoooo", zh: "衝衝衝衝衝" }
+        { type: "text", ko: "현준이 할 수 있어\nGogogogoooo", zh: "炫竣你可以的\n衝衝衝衝衝" }
       ]},
       { sender: "me", time: "오후 8:39", items: [
         { type: "text", ko: "오늘 수고했어❤️", zh: "今天辛苦了❤️" }
       ]},
-      { sender: "me", time: "오후 11:26", items: [
-        { type: "text", ko: "정규 시즌 때까지 잘 쉬고 잘 연습하고", zh: "在例行賽開始前好好休息、好好練習" }
-      ]},
       { sender: "me", time: "오후 11:29", items: [
-        { type: "text", ko: "그때 웃으면서 만나자", zh: "到時候笑著見面吧" },
-        { type: "text", ko: "오늘 진짜 진짜 진짜 잘했어\n너무 자책하지 마시고, 잘 자 ❤️", zh: "今天真的真的真的表現得很好\n不要太自責喔，晚安 ❤️" }
+        { type: "text", ko: "정규 시즌 때까지 잘 쉬고 잘 연습하고 그때 웃으면서 만나자\n오늘 진짜 진짜 진짜 잘했어 너무 자책하지 마시고, 잘 자 ❤️", zh: "在例行賽開始前好好休息、好好練習，到時候笑著見面吧\n今天真的真的真的表現得很好，不要太自責喔，晚安 ❤️" }
       ]}
     ]
   },
@@ -370,7 +395,7 @@ const CHAT_DATA = [
     iso: "2025-02-23",
     rows: [
       { sender: "doran", time: "오후 5:28", items: [
-        { type: "media", label: "🐶 모닝이（Morning）探頭照" },
+        { type: "photo", src: "IMG_6923.JPG" },
         { type: "text", ko: "모닝이랑 휴가 열심히 보내는 중~~\n{이름} 주말 잘 보냈어?☺️", zh: "正和 Morning 一起認真度過假期中~~\n{이름} 週末過得好嗎？☺️" }
       ]},
       { sender: "me", time: "오후 5:30", items: [
@@ -379,8 +404,8 @@ const CHAT_DATA = [
     ]
   },
   {
-    date: "2025년 3월 3일 월요일",
-    iso: "2025-03-03",
+    date: "2025년 3월 3일 ~ 3월 8일",
+    iso: "2025-03-05",
     rows: [
       { sender: "doran", time: "오후 8:26", items: [
         { type: "text", ko: "{이름} ! 머하니?", zh: "{이름}！在幹嘛呢？" }
@@ -389,40 +414,21 @@ const CHAT_DATA = [
         { type: "text", ko: "난 부산 여행으로 왔어~~", zh: "我來釜山旅行了~~" }
       ]},
       { sender: "doran", time: "오후 8:31", items: [
-        { type: "text", ko: "내일부터 또 학교 가는구나 ㅎㅎ\n근데 답장이 빠르다?\n쇼츠보고 있었나?", zh: "明天起又要上學了啊 哈哈\n不過回覆得挺快的嘛？\n該不會在刷 Shorts 短影片吧？" }
+        { type: "text", ko: "내일부터 또 학교 가는구나 ㅎㅎ 근데 답장이 빠르다? 쇼츠보고 있었나?", zh: "明天起又要上學了啊 哈哈 不過回覆得挺快的嘛？該不會在刷 Shorts 短影片吧？" }
       ]},
       { sender: "me", time: "오후 8:32", items: [
-        { type: "text", ko: "지금 엄청 추워", zh: "現在超級冷" },
-        { type: "text", ko: "덜덜덜", zh: "冷到發抖" }
-      ]}
-    ]
-  },
-  {
-    date: "2025년 3월 5일 수요일",
-    iso: "2025-03-05",
-    rows: [
-      { sender: "doran", time: "오후 8:29", items: [
-        { type: "text", ko: "후 근데 휴대폰 카메라가 좀 안좋네..\n핑계삼아 폰 좀 바꿀까 ㅋㅅㅋ", zh: "呼 不過手機相機畫質有點差呢..\n要不要藉口換支手機呢 嘻嘻" },
-        { type: "text", ko: "근데 진짜 폰 카메라가 약간 누렇게 나오는 것 같아 ㅜ", zh: "但真的覺得手機相機拍出來有點黃黃的 ㅜ" }
+        { type: "text", ko: "지금 엄청 추워\n덜덜덜", zh: "現在超級冷\n冷到發抖" }
+      ]},
+      { sender: "doran", time: "오후 8:19", items: [
+        { type: "photo", src: "IMG_6953.JPG" },
+        { type: "text", ko: "몇달 전 가족사진 찍을 때 ㅎㅎ\n후 근데 휴대폰 카메라가 좀 안좋네.. 핑계삼아 폰 좀 바꿀까 ㅋㅅㅋ", zh: "幾個月前拍全家福的時候 哈哈\n呼 不過手機相機畫質有點差呢.. 要不要藉口換支手機呢 嘻嘻" }
       ]},
       { sender: "me", time: "오후 8:31", items: [
         { type: "text", ko: "아니....카메라가 세갠데😂😂😂 더 좋은 거 없어", zh: "不是....你有三顆鏡頭耶😂😂😂 沒有更好的了啦" }
       ]},
-      { sender: "doran", time: "오후 8:34", items: [
-        { type: "text", ko: "다른 최신 아이폰이랑 같은 사진 찍어봤는데 내폰이 누렇게 나왔다능 -.-", zh: "我跟其他最新款 iPhone 拍了同樣的照片，結果我的手機拍出來就是黃黃的 -.-" }
-      ]},
-      { sender: "me", time: "오후 8:35", items: [
-        { type: "text", ko: "그래ㅋㅋㅋ", zh: "好吧哈哈哈" }
-      ]}
-    ]
-  },
-  {
-    date: "2025년 3월 8일 토요일",
-    iso: "2025-03-08",
-    rows: [
       { sender: "doran", time: "오후 9:43", items: [
-        { type: "media", label: "🍨 Doran 吃 Together 香草冰淇淋照" },
-        { type: "text", ko: "편의점 아저씨가 숟가락 작은거 주심", zh: "便利商店大叔給了我一支小湯匙" }
+        { type: "photo", src: "IMG_7014.JPG" },
+        { type: "text", ko: "소확행이라고 할 수 있겠다.\n편의점 아저씨가 숟가락 작은거 주심", zh: "這可以說是小確幸了。\n便利商店大叔給了我一支小湯匙" }
       ]},
       { sender: "me", time: "오후 9:44", items: [
         { type: "text", ko: "밥을 안 먹고,아이스크림만 먹는 거 아니지", zh: "你該不會沒吃正餐，只吃冰淇淋吧" }
@@ -430,140 +436,89 @@ const CHAT_DATA = [
     ]
   },
   {
-    date: "2025년 3월 17일 월요일",
+    date: "2025년 3월 11일 ~ 3월 23일",
     iso: "2025-03-17",
     rows: [
-      { sender: "doran", time: "오후 5:17", items: [
-        { type: "text", ko: "좀 쉬다가 11시 방송 있수다\n나중에 봅수다", zh: "稍微休息一下 11 點有直播\n等會兒見啦" }
+      { sender: "doran", time: "오후 7:45", items: [
+        { type: "photo", src: "IMG_7015.JPG" },
+        { type: "text", ko: "오늘은 강쥐 놀이터 다녀와따\n모닝이 사교성 👍 열심히 뛰다가 큰 강쥐한테 한소리 듣고 쭈굴해지심", zh: "今天去了狗狗遊樂場啦\nMorning 社交力 👍 正賣力跑跳的時候被大狗狗兇了一聲，瞬間縮成一團" }
+      ]},
+      { sender: "doran", time: "오후 2:00", items: [
+        { type: "photo", src: "IMG_7016.JPG" },
+        { type: "text", ko: "촬영중~~ 야외 촬영인데 좀 춥다 ㅎㅎ", zh: "拍攝中~~ 是外景拍攝有點冷 哈哈" }
       ]},
       { sender: "me", time: "오후 5:17", items: [
-        { type: "text", ko: "셀카....", zh: "自拍呢...." }
-      ]},
-      { sender: "me", time: "오후 5:18", items: [
-        { type: "text", ko: "?????", zh: "？？？？？" }
+        { type: "text", ko: "셀카....\n?????", zh: "自拍呢....\n？？？？？" }
       ]},
       { sender: "doran", time: "오후 5:19", items: [
         { type: "text", ko: "방송 일정 아직 안떴네\n사실 뻥이에요", zh: "直播行程表還沒出來呢\n其實是騙你們的" }
       ]},
       { sender: "me", time: "오후 7:24", items: [
         { type: "text", ko: "ㅋㅋㅋ 이따 봬요", zh: "哈哈哈 等會見" }
-      ]}
-    ]
-  },
-  {
-    date: "2025년 3월 19일 수요일",
-    iso: "2025-03-19",
-    rows: [
+      ]},
       { sender: "doran", time: "오후 8:36", items: [
         { type: "text", ko: "{이름}! 오늘도 폭삭 속았수당 ^^", zh: "{이름}！今天也辛苦啦 ^^（濟州方言：非常辛苦了）" }
       ]},
       { sender: "me", time: "오후 8:43", items: [
-        { type: "text", ko: "그래 너도 수고했어", zh: "嗯 你也辛苦了" },
-        { type: "text", ko: "잘 쉬고 내일 봐 👋🏼👋🏼", zh: "好好休息 明天見 👋🏼👋🏼" }
-      ]}
-    ]
-  },
-  {
-    date: "2025년 3월 23일 일요일",
-    iso: "2025-03-23",
-    rows: [
-      { sender: "doran", time: "오후 10:38", items: [
+        { type: "text", ko: "그래 너도 수고했어\n잘 쉬고 내일 봐 👋🏼👋🏼", zh: "嗯 你也辛苦了\n好好休息 明天見 👋🏼👋🏼" }
+      ]},
+      { sender: "doran", time: "오후 10:37", items: [
+        { type: "photo", src: "IMG_7017.JPG" },
+        { type: "photo", src: "IMG_7018.JPG" },
         { type: "text", ko: "주말 잘 쉬었지 ? 내일부터 또 열심히 일해봅시다 ^^", zh: "週末有好好休息吧？明天起又要繼續努力工作囉 ^^" }
       ]},
       { sender: "me", time: "오후 10:38", items: [
-        { type: "text", ko: "ㅠㅠ", zh: "嗚嗚" },
-        { type: "text", ko: "일하는 것 싫어ㅠㅠ", zh: "討厭上班嗚嗚" }
+        { type: "text", ko: "ㅠㅠ\n일하는 것 싫어ㅠㅠ", zh: "嗚嗚\n討厭上班嗚嗚" }
       ]}
     ]
   },
   {
-    date: "2025년 4월 3일 ~ 4월 10일",
-    iso: "2025-04-04",
+    date: "2025년 4월 4일 ~ 4월 25일",
+    iso: "2025-04-20",
     rows: [
-      { sender: "me", time: "오후 10:54", items: [
-        { type: "text", ko: "내일 화이팅!", zh: "明天加油！" }
-      ]},
-      { sender: "me", time: "오후 3:54", items: [
-        { type: "text", ko: "가보자!!", zh: "衝吧！！" }
-      ]},
       { sender: "me", time: "오후 9:04", items: [
-        { type: "text", ko: "대황란", zh: "大皇蘭（對 Doran 的愛稱）" }
+        { type: "text", ko: "가보자!! 대황란", zh: "衝吧！！大皇蘭" }
       ]},
       { sender: "doran", time: "오후 10:34", items: [
-        { type: "media", label: "📷 Doran 隊服自拍照" },
+        { type: "photo", src: "IMG_7019.JPG" },
         { type: "text", ko: "경기도 이기고 팬미도 재밌었다 ^_^", zh: "贏了比賽，粉絲見面會也很有趣 ^_^" }
       ]},
       { sender: "me", time: "오후 10:35", items: [
         { type: "text", ko: "잘한다", zh: "打得真好" }
       ]},
-      { sender: "me", time: "오전 12:43", items: [
-        { type: "text", ko: "오늘 너무 잘했어!!!!!!!!!잘 쉬고 내일 봐", zh: "今天真的表現得太好了！！！！！！！！！好好休息明天見" }
+      { sender: "doran", time: "오후 9:03", items: [
+        { type: "photo", src: "IMG_6948.JPG" },
+        { type: "text", ko: "한판으로 대상혁 1000전 채운 사람", zh: "用一局幫大相赫湊滿 1000 場出賽的人" }
       ]},
-      { sender: "doran", time: "오후 9:14", items: [
-        { type: "text", ko: "ㅋㅋㅋㅋ오늘 입장할때도 옆에 선수분 같이 입장하는 줄도 모르고 지나칠뻔..\n정신 차리고 살아야지 ㅠㅠ", zh: "ㅋㅋㅋㅋ今天進場的時候也沒發現旁邊有選手要一起進場，差點直接走過去..\n真的要打起精神生活了 ㅠㅠ" }
-      ]},
-      { sender: "me", time: "오후 9:17", items: [
-        { type: "text", ko: "오늘의 처음 웃음ㅋㅋㅋ", zh: "今天的第一笑哈哈哈" }
-      ]}
-    ]
-  },
-  {
-    date: "2025년 4월 12일 ~ 4월 25일",
-    iso: "2025-04-20",
-    rows: [
-      { sender: "me", time: "오후 1:35", items: [
-        { type: "text", ko: "대 보자 가보자 화이팅!", zh: "大皇蘭衝吧 加油！" },
-        { type: "text", ko: "오늘도 수고했어", zh: "今天也辛苦了" }
-      ]},
-      { sender: "doran", time: "오후 4:59", items: [
-        { type: "media", label: "📷 漢江公園運動照" },
+      { sender: "doran", time: "오후 4:58", items: [
+        { type: "photo", src: "IMG_6969.JPG" },
         { type: "text", ko: "날씨 좋아서 한강 산책^^", zh: "天氣很好所以去漢江散步 ^^" }
       ]},
       { sender: "me", time: "오후 4:59", items: [
-        { type: "text", ko: "이따 봐^^", zh: "等會見 ^^" }
-      ]},
-      { sender: "doran", time: "오후 5:03", items: [
-        { type: "text", ko: "지금은 그냥 누워있는중 ㅎㅎ\n오늘 11시 방송 많관부라능", zh: "現在就只是躺著而已 哈哈\n今天 11 點的直播請多多關注喔" }
-      ]},
-      { sender: "me", time: "오후 5:04", items: [
-        { type: "text", ko: "본방사수 ㄱㄱ", zh: "準時收看直播 衝衝" }
-      ]},
-      { sender: "me", time: "오후 9:05", items: [
-        { type: "text", ko: "잘했어\n수고했어", zh: "打得真好\n辛苦了" }
+        { type: "text", ko: "이따 봐^^\n본방사수 ㄱㄱ", zh: "等會見 ^^\n準時收看直播 衝衝" }
       ]}
     ]
   },
   {
-    date: "2025년 5월 2일 ~ 5월 30일",
+    date: "2025년 5월 11일 ~ 5월 24일",
     iso: "2025-05-11",
     rows: [
-      { sender: "me", time: "오후 4:12", items: [
-        { type: "text", ko: "수고했어나이스!", zh: "辛苦了 Nice！" },
-        { type: "text", ko: "오늘 너무 잘했어수고했어", zh: "今天真的表現得太好了 辛苦了" }
-      ]},
-      { sender: "doran", time: "오후 6:12", items: [
-        { type: "text", ko: "젤 최근 방송때 컨디션 이슈로 일찍 방종했자나\n근데 담날에 역대급 감기 왔었어 😭\n지금은 다 나았지만 ㅎㅎ\n낼 방송때 얘기해줄게~~", zh: "最近一次直播時因為身體狀態不好早早關播了嘛\n結果隔天就得了史上最嚴重的感冒 😭\n雖然現在全好了 哈哈\n明天直播時再跟你們說~~" }
+      { sender: "doran", time: "오후 6:08", items: [
+        { type: "photo", src: "IMG_6975.JPG" },
+        { type: "text", ko: "난 오랜만에 쉬는날이라 친구랑 같이 바다 보고왔다능\n젤 최근 방송때 컨디션 이슈로 일찍 방종했자나 근데 담날에 역대급 감기 왔었어 😭", zh: "我因為難得放假，跟朋友一起去看海了\n最近一次直播時因為身體狀態不好早早關播了嘛，結果隔天就得了史上最嚴重的感冒 😭" }
       ]},
       { sender: "me", time: "오후 6:14", items: [
-        { type: "text", ko: "나 내일 시험 있어ㅠㅠ", zh: "我明天有考試嗚嗚" },
-        { type: "text", ko: "시험끝나고 만나자 🥺", zh: "考完試再見面吧 🥺" }
+        { type: "text", ko: "나 내일 시험 있어ㅠㅠ\n시험끝나고 만나자 🥺", zh: "我明天有考試嗚嗚\n考完試再見面吧 🥺" }
       ]},
-      { sender: "doran", time: "오후 6:16", items: [
-        { type: "text", ko: "{이름}도 아픈 곳 없게 끼니 잘 챙겨먹자~ 컨조 신경써~", zh: "{이름} 也要好好吃飯不要生病喔~ 注意身體狀態~" }
+      { sender: "doran", time: "오후 4:43", items: [
+        { type: "photo", src: "IMG_7006.JPG" },
+        { type: "text", ko: "오늘자 유치원 가서 신난 모닝양 낼름", zh: "今日份去幼稚園超開心的 Morning 小姐 舔舌" }
       ]},
-      { sender: "doran", time: "오후 10:00", items: [
-        { type: "text", ko: "아픈건 아니고 ㅜㅜ 오늘 lck컨텐츠 촬영이 있었는데 낮에 시작해서 이제 끝났음 😭", zh: "不是生病啦 ㅜㅜ 今天有 LCK 內容拍攝，白天開始一直到現在才結束 😭" }
-      ]},
-      { sender: "me", time: "오후 10:01", items: [
-        { type: "text", ko: "수고했어 😊", zh: "辛苦了 😊" },
-        { type: "text", ko: "점프 킹 수고했어!!다음 경기도 화이팅 🍗", zh: "《Jump King》辛苦啦！！下一場比賽也加油 🍗" },
+      { sender: "me", time: "오후 7:57", items: [
         { type: "text", ko: "비 너무 너무 너무 축하해,오늘도 너무 너무 너무 잘했어🥹", zh: "超級超級超級恭喜你，今天也表現得超級超級超級棒🥹" }
       ]},
-      { sender: "doran", time: "오후 8:18", items: [
-        { type: "text", ko: "오늘도 응원 마니 해줘서 고마워 ㅎㅎ 얼른 돌아가서 밥 먹고싶당 배고프다 😭", zh: "今天也謝謝你們這麼熱情地應援 哈哈 想趕快回去吃飯了 好餓啊 😭" }
-      ]},
-      { sender: "me", time: "오후 8:19", items: [
-        { type: "text", ko: "저녁 맛있게 먹어", zh: "晚餐要吃得香香的喔" }
+      { sender: "me", time: "오후 8:14", items: [
+        { type: "text", ko: "수고했어\n다음 주도 화이팅,내일 보자 😊", zh: "辛苦了\n下週也加油，明天見 😊" }
       ]}
     ]
   },
@@ -572,26 +527,21 @@ const CHAT_DATA = [
     iso: "2025-06-15",
     rows: [
       { sender: "doran", time: "오후 3:31", items: [
-        { type: "media", label: "📷 Doran 證件照自拍" },
+        { type: "photo", src: "IMG_6954.JPG" },
         { type: "text", ko: "출근이요~~", zh: "上班囉~~" }
       ]},
       { sender: "me", time: "오후 3:32", items: [
-        { type: "text", ko: "화이팅~~", zh: "加油~~" },
-        { type: "text", ko: "나 퇴근 ㅋㅋㅋ", zh: "我下班啦 哈哈哈" }
-      ]},
-      { sender: "me", time: "오후 6:30", items: [
-        { type: "text", ko: "🥹🥹오늘 너무 잘했어요❤️", zh: "🥹🥹今天真的表現得太棒了❤️" }
+        { type: "text", ko: "화이팅~~\n나 퇴근 ㅋㅋㅋ", zh: "加油~~\n我下班啦 哈哈哈" }
       ]},
       { sender: "doran", time: "오후 7:07", items: [
-        { type: "media", label: "📷 釜山賽後自拍" },
+        { type: "photo", src: "IMG_6949.JPG" },
         { type: "text", ko: "오늘 어떤데~~ 다같이 회식하러 왔다 ㅎㅎ 오늘은 소고기~", zh: "今天表現怎麼樣啊~~ 大家一起來聚餐了 哈哈 今天吃牛肉~" }
       ]},
       { sender: "me", time: "오후 7:09", items: [
-        { type: "text", ko: "처음부터 믿었어", zh: "我從一開始就相信你" },
-        { type: "text", ko: "넌 최고야", zh: "你是最棒的" }
+        { type: "text", ko: "처음부터 믿었어\n넌 최고야", zh: "我從一開始就相信你\n你是最棒的" }
       ]},
       { sender: "doran", time: "오후 3:49", items: [
-        { type: "media", label: "🥤 飲料猜謎照" },
+        { type: "photo", src: "IMG_6995.JPG" },
         { type: "text", ko: "음료 머게?", zh: "猜猜是什麼飲料？" }
       ]},
       { sender: "me", time: "오후 3:50", items: [
@@ -600,92 +550,114 @@ const CHAT_DATA = [
       { sender: "doran", time: "오후 3:50", items: [
         { type: "text", ko: "정답은 자몽허니블랙티\n맞춘 사람들은 카페 끊자 중독이야", zh: "正確答案是葡萄柚蜂蜜紅茶\n猜對的人該戒咖啡廳了，已經中毒啦" }
       ]},
-      { sender: "me", time: "오후 7:01", items: [
-        { type: "text", ko: "내가 응원하는 선수는 너무 잘한다. 다른 사람 몰라도, 너의 노력은 다 압니다", zh: "我所應援的選手真的非常優秀。別人不知道沒關係，你的努力我們全都知道" }
+      { sender: "doran", time: "오후 6:24", items: [
+        { type: "photo", src: "IMG_6996.JPG" },
+        { type: "photo", src: "IMG_6997.JPG" },
+        { type: "photo", src: "IMG_6998.JPG" },
+        { type: "text", ko: "회사 놀러온 강쥐 / 그리고 먹다가 찍은 중국냉면 / 복수다", zh: "來公司玩的狗狗 / 還有吃到一半拍的中式冷麵 / 這是復仇" }
       ]},
       { sender: "doran", time: "오후 1:04", items: [
-        { type: "media", label: "✈️ 機場出國準備照" },
-        { type: "text", ko: "빠이빠이 {이름}! 우리나라를 부탁해 금방 올게~~", zh: "掰掰 {이름}！韓國就拜託你們了，我很快就會回來的~~" }
+        { type: "photo", src: "IMG_6999.JPG" },
+        { type: "text", ko: "빠이빠이 {이름}!\n우리나라를 부탁해 금방 올게~~", zh: "掰掰 {이름}！\n韓國就拜託你們了，我很快就會回來的~~" }
       ]}
     ]
   },
   {
-    date: "2025년 7월 3일 ~ 7월 21일",
-    iso: "2025-07-20",
+    date: "2025년 6월 30일 ~ 8월 5일",
+    iso: "2025-07-23",
     rows: [
-      { sender: "doran", time: "오후 1:24", items: [
-        { type: "text", ko: "이른 시간에도 응원해줘서 고맙다능~~ 이제 숙소 돌아와서 밥챙겨먹는다능", zh: "謝謝你們這麼早的時間也為我們應援~~ 現在回到飯店準備吃飯啦" }
-      ]},
-      { sender: "me", time: "오후 1:25", items: [
-        { type: "text", ko: "잘한다!", zh: "打得真好！" }
-      ]},
-      { sender: "doran", time: "오후 6:58", items: [
-        { type: "text", ko: "캐나다에서 마지막 밤이당 정신없이 경기에 집중하다보니 여기 자주 못들려서 미안함니당 시차 때문에 경기 보기 힘들었을텐데도 불구하고 많은 응원과 관심 고마워 ☺️ 내일부터 ewc 준비 열심히 해볼게~ 모두들 감사합니다", zh: "在加拿大的最後一晚啦 全心專注在比賽上沒能常來這裡很抱歉 即使因為時差看比賽很辛苦，還是謝謝大家給予這麼多應援與關心 ☺️ 明天開始會認真準備 EWC 的~ 謝謝大家" }
+      { sender: "doran", time: "오전 3:30", items: [
+        { type: "photo", src: "IMG_7001.JPG" },
+        { type: "text", ko: "한국은 새벽이니까 조용히 근황 남기고 간다.. 굿밤☺️", zh: "韓國現在是凌晨，所以我安靜地留個近況就走.. 晚安☺️" }
       ]},
       { sender: "me", time: "오후 7:01", items: [
         { type: "text", ko: "RTM부터 재밌는 경기 보여 주셔서 감사합니다. 그동안 열심히 준비 해 주는 모습은 저희가 다 봤어요. 너무 고맙고 수고했어요.", zh: "謝謝你從 RTM 開始就展現了這麼精彩的比賽。這段時間認真準備的模樣我們全都看在眼裡。非常感謝你，辛苦了。" }
       ]},
-      { sender: "me", time: "오후 2:14", items: [
-        { type: "text", ko: "도란선수 데뷔 육 주년 축하합니다!처음 들어오는 그날 돌란 선수의 매력에 빠졌습니다. 끝까지 포기 안 하는 모습은 너무 감동이고 저도 끝까지 응원 하겠습니다.오늘도 이기자!", zh: "祝賀 Doran 選手出道六週年！從剛入坑的那天起就深深著迷於 Doran 選手的魅力。永不放棄的模樣非常令人感動，我也會應援到底的。今天也贏下來吧！" }
-      ]},
-      { sender: "doran", time: "오후 7:53", items: [
+      { sender: "doran", time: "오후 7:52", items: [
+        { type: "photo", src: "IMG_7002.JPG" },
         { type: "text", ko: "오늘 데뷔 6주년 ㅎㅎ 축하해줘서 고마워잉", zh: "今天出道 6 週年 哈哈 謝謝你們祝賀我" }
       ]},
       { sender: "me", time: "오후 11:08", items: [
         { type: "text", ko: "한국 시간 우리 현준이 생일 축하합니다. 🥳🥳", zh: "韓國時間祝我們炫竣生日快樂。🥳🥳" }
-      ]}
-    ]
-  },
-  {
-    date: "2025년 8월 1일 ~ 9월 25일",
-    iso: "2025-08-05",
-    rows: [
-      { sender: "doran", time: "오후 9:20", items: [
+      ]},
+      { sender: "doran", time: "오후 9:30", items: [
+        { type: "photo", src: "IMG_7003.JPG" },
+        { type: "text", ko: "사우디에서 찍은 휴가 느낌나는.. ㅋㅋ 내가 모자는 되게 안어울리는데 밀짚모자는 봐줄만해", zh: "在沙烏地阿拉伯拍的很有度假感的照片.. 哈哈 我其實非常不適合戴帽子，但草帽還算過得去" }
+      ]},
+      { sender: "doran", time: "오후 11:36", items: [
+        { type: "photo", src: "IMG_7004.JPG" },
+        { type: "text", ko: "홈그라운드 일정 재밌게 잘 마치고 숙소왔다! ㅎㅎ 팬분들이 광고 여러군데 해주셔서 가까운곳 둘러보고 왔었음 ㅎㅎ", zh: "Home Ground 行程有趣地順利結束回到宿舍了！哈哈 粉絲們在好幾個地方做了應援廣告，所以我去逛了比較近的幾個地方 哈哈" }
+      ]},
+      { sender: "doran", time: "오후 9:19", items: [
+        { type: "photo", src: "IMG_7005.JPG" },
         { type: "text", ko: "아까 셀카를 찍었는데 안경알 때문인지 굴곡이 생겼는데 원래 안경쓴 사람들은 사진 저렇게 나오나?", zh: "剛才拍了自拍，不知道是不是因為眼鏡鏡片的關係產生了折射，原本戴眼鏡的人拍照都會這樣嗎？" }
       ]},
       { sender: "me", time: "오후 9:21", items: [
         { type: "text", ko: "응,안경 때문이야", zh: "嗯，是因為眼鏡的關係啦" }
       ]},
-      { sender: "doran", time: "오후 3:29", items: [
-        { type: "text", ko: "궁금한거 셀카 잘 찍는 팁 있나요? 각도라던가 기본설정 이라던가.. 연예인들은 기본카메라쓸까 어플쓸까", zh: "有個好奇的事，有把自拍拍好看的秘訣嗎？像是角度或是預設設定之類的.. 藝人們是用內建相機還是用濾鏡 App 呢" }
-      ]},
-      { sender: "me", time: "오후 3:29", items: [
-        { type: "text", ko: "거울 보고 찍어", zh: "對著鏡子拍吧" },
-        { type: "text", ko: "어플", zh: "用 App" }
-      ]},
-      { sender: "doran", time: "오후 3:32", items: [
-        { type: "text", ko: "나도 예전에 어플쓰다가 팬들한테 딱걸려가지고 기본카메라만 쓰는중 ㅋㅋ", zh: "我以前也用過 App 結果被粉絲抓包，現在只用內建相機了 哈哈" }
-      ]},
-      { sender: "doran", time: "오후 6:44", items: [
-        { type: "text", ko: "최근에 1일 2면요리 먹었는데 자가피드백 해야겠다.. 저녁 뭐 먹을지 고민중 ㅎ", zh: "最近一天吃兩餐麵食，該自我檢討了.. 正在煩惱晚餐要吃什麼 呵" }
-      ]},
-      { sender: "me", time: "오후 6:45", items: [
-        { type: "text", ko: "면은 맛있는데\n냉면은 아직 안 먹었네", zh: "雖然麵很好吃\n但冷麵還沒吃過呢" }
-      ]},
-      { sender: "me", time: "오후 8:12", items: [
-        { type: "text", ko: "현준아 수고했어 지금 잘 쉬고 있지. 잘 쉬고 다시 대황란 으로 돌아오는 건 기다릴게.", zh: "炫竣辛苦了，現在正好好休息吧。我會等著你好好休息後再次以大皇蘭的姿態回來的。" }
+      { sender: "doran", time: "오후 3:36", items: [
+        { type: "photo", src: "IMG_7007.JPG" },
+        { type: "text", ko: "이건 벤쿠버도란쓰 투턱 일보직전인거같긴한데", zh: "這是溫哥華 Doran，雖然看起來好像差一秒就要擠出雙下巴了" }
       ]}
     ]
   },
   {
-    date: "2025년 10월 1일 ~ 11월 10일 (世界賽奪冠)",
+    date: "2025년 8월 13일 ~ 9월 27일",
+    iso: "2025-09-20",
+    rows: [
+      { sender: "doran", time: "오후 6:39", items: [
+        { type: "photo", src: "IMG_7008.JPG" },
+        { type: "text", ko: "퇴근합니다~~", zh: "下班囉~~" }
+      ]},
+      { sender: "me", time: "오후 6:45", items: [
+        { type: "text", ko: "면은 맛있는데\n냉면은 아직 안 먹었네", zh: "雖然麵很好吃\n但冷麵還沒吃過呢" }
+      ]},
+      { sender: "doran", time: "오후 5:33", items: [
+        { type: "photo", src: "IMG_3123.JPG" },
+        { type: "text", ko: "자동차 의자 시점 운동 다녀왔어요~~", zh: "汽車座椅視角 運動回來了~~" }
+      ]},
+      { sender: "doran", time: "오후 3:40", items: [
+        { type: "photo", src: "IMG_7010.JPG" },
+        { type: "text", ko: "요즘처럼 더울땐 영화관 고고~~", zh: "像最近這麼熱的時候就去電影院衝衝~~" }
+      ]},
+      { sender: "doran", time: "오후 4:32", items: [
+        { type: "photo", src: "IMG_7011.JPG" },
+        { type: "text", ko: "오랜만!! 난 본가 내려와서 가족들이랑 시간 보내고 있어~~", zh: "好久不見！！我回老家跟家人們一起度過時光中~~" }
+      ]},
+      { sender: "doran", time: "오후 3:47", items: [
+        { type: "photo", src: "IMG_7012.JPG" },
+        { type: "photo", src: "IMG_7013.JPG" },
+        { type: "text", ko: "바이 빼고 사고싶었는데 옵션변경이 안된다", zh: "本來想扣掉菲艾（Vi）單買的，但不能更改選項" }
+      ]},
+      { sender: "doran", time: "오후 6:33", items: [
+        { type: "photo", src: "IMG_6973.JPG" },
+        { type: "photo", src: "IMG_6974.JPG" },
+        { type: "text", ko: "모닝이도 응원한다~~ / 멍치원 힘들당", zh: "Morning 也在應援喔~~ / 狗狗幼稚園好累啊" }
+      ]}
+    ]
+  },
+  {
+    date: "2025년 10월 1일 ~ 11월 19일 (世界賽奪冠)",
     iso: "2025-11-10",
     rows: [
-      { sender: "doran", time: "오후 5:16", items: [
-        { type: "media", label: "💇‍♂️ 剪完頭髮自拍照" },
+      { sender: "doran", time: "오후 3:27", items: [
+        { type: "photo", src: "IMG_6976.JPG" },
+        { type: "photo", src: "IMG_6977.JPG" },
         { type: "text", ko: "출국전 퀘스트 완료 1/10 머리짤라따", zh: "出國前任務完成 1/10 剪完頭髮啦" }
       ]},
       { sender: "me", time: "오후 5:17", items: [
         { type: "text", ko: "나머지 미션은 또 뭐가 있지?", zh: "剩下的任務還有什麼呢？" }
       ]},
       { sender: "doran", time: "오후 8:14", items: [
-        { type: "media", label: "🧱 萬里長城雨中撐傘照" },
+        { type: "photo", src: "IMG_6978.JPG" },
+        { type: "photo", src: "IMG_6979.JPG" },
         { type: "text", ko: "만리장성도 가보고 출세했다잉", zh: "連萬里長城都去過了，出息了呀" }
       ]},
       { sender: "me", time: "오후 8:14", items: [
         { type: "text", ko: "괜찮아?안힘들어?😂", zh: "還好嗎？不累嗎？😂" }
       ]},
       { sender: "doran", time: "오후 8:53", items: [
+        { type: "photo", src: "IMG_6980.JPG" },
         { type: "text", ko: "8강 가보겠다고 한게 마지막인데 어느덧 결승진출 ㅎㅎ 믿고 응원해줘서 고맙다람쥐^_^", zh: "上次留言還說要衝進八強，不知不覺已經晉級決賽了 哈哈 謝謝你們相信我並為我應援，松鼠們^_^" }
       ]},
       { sender: "me", time: "오후 8:54", items: [
@@ -696,65 +668,82 @@ const CHAT_DATA = [
       ]},
       { sender: "doran", time: "오후 2:29", items: [
         { type: "text", ko: "으아아아아아아", zh: "唔啊啊啊啊啊啊" },
-        { type: "media", label: "🏆 捧起世界大賽冠軍獎盃照" },
+        { type: "photo", src: "IMG_6981.JPG" },
         { type: "text", ko: "짠", zh: "登登！" }
       ]},
       { sender: "me", time: "오후 2:33", items: [
         { type: "text", ko: "너도 아이콘 좀 바꿔줘?\n트로피 올려 주는 사진😍", zh: "你也換一下頭貼好不好？\n舉起獎盃的那張照片😍" }
       ]},
-      { sender: "doran", time: "오후 2:36", items: [
-        { type: "text", ko: "뭐야 암.베사 하.. 왜 금지어지 팝 전용 호칭 지어주자 베찌 로 불러야징", zh: "什麼啊 安.比薩 哈.. 為什麼會是禁詞啊 幫她取個 POP 專用暱稱吧 以後就叫她貝찌（Bejji）囉" }
-      ]},
-      { sender: "me", time: "오후 2:48", items: [
-        { type: "text", ko: "이런 거 말하면, 넌 베찌 싫어 ? 🥹", zh: "你這樣說的話，是你不喜歡貝찌嗎？🥹" }
+      { sender: "doran", time: "오후 4:12", items: [
+        { type: "photo", src: "IMG_6985.JPG" },
+        { type: "photo", src: "IMG_6986.JPG" },
+        { type: "text", ko: "란바 레드불 경기 간다능", zh: "蘭掰 要去打紅牛盃比賽囉" }
       ]}
     ]
   },
   {
-    date: "2025년 12월 18일 ~ 12월 27일",
+    date: "2025년 12월 18일 ~ 12월 31일",
     iso: "2025-12-27",
     rows: [
-      { sender: "doran", time: "오후 9:39", items: [
-        { type: "text", ko: "밑에 좀 많이 깨져서.. 수리 맡겨야하는데.. 미루는중", zh: "底下碎得有點嚴重.. 應該要送修的.. 一直拖著" }
+      { sender: "doran", time: "오후 9:37", items: [
+        { type: "photo", src: "IMG_6954.JPG" },
+        { type: "text", ko: "근데 휴대폰이 박살이 났넹", zh: "不過手機摔爛了呢" }
       ]},
       { sender: "me", time: "오후 9:40", items: [
         { type: "text", ko: "케이스 왜 안 써?", zh: "為什麼不用手機殼？" }
       ]},
-      { sender: "doran", time: "오후 9:43", items: [
-        { type: "text", ko: "케이스는 손목 건강을 위해 뺐어 무게 차이가 좀 느껴지더라고 근데 수리하면 다시 껴야지 ㅇ.ㅇ", zh: "為了手腕健康把手機殼拆了，重量真的有差，不過修好之後會再裝回去的 ㅇ.ㅇ" }
+      { sender: "doran", time: "오후 8:34", items: [
+        { type: "photo", src: "IMG_6955.JPG" },
+        { type: "text", ko: "행사 중간에 한장 찰칵", zh: "活動中場喀擦拍一張" }
       ]},
-      { sender: "me", time: "오후 7:26", items: [
-        { type: "text", ko: "My best top all the time", zh: "永遠是我心中最棒的上路選手" }
+      { sender: "me", time: "오후 8:37", items: [
+        { type: "text", ko: "이 사진으로 아이콘 바꾸면 안 돼?", zh: "不能換成這張照片當頭貼嗎？" }
+      ]},
+      { sender: "doran", time: "오후 7:28", items: [
+        { type: "photo", src: "IMG_6956.JPG" },
+        { type: "text", ko: "우승했습니다 ^_^", zh: "我們奪冠了 ^_^" }
       ]},
       { sender: "me", time: "오후 7:30", items: [
         { type: "text", ko: "행복하게 게임하고 있는 건 보이는 게 너무 좋아요", zh: "看到你這麼開心地打遊戲真的太好了" }
+      ]},
+      { sender: "doran", time: "오후 7:44", items: [
+        { type: "photo", src: "IMG_6957.JPG" },
+        { type: "text", ko: "2025년 너무너무 고생했다!! 내년에도 잘 부탁해☺️☺️", zh: "2025 年真的非常非常辛苦了！！明年也請多多指教☺️☺️" }
       ]}
     ]
   },
   {
-    date: "2026년 1월 1일 ~ 2월 20일 (香港見面約定)",
+    date: "2026년 1월 1일 ~ 2월 21일 (香港見面約定)",
     iso: "2026-02-20",
     rows: [
-      { sender: "doran", time: "오후 5:05", items: [
-        { type: "text", ko: "새해 복 많이 받으세요~~ 2026년에는 원하는 거 다 이뤄보자요💪💪💪", zh: "新年快樂~~ 2026 年一起把想實現的願望全部達成吧💪💪💪" }
-      ]},
       { sender: "me", time: "오후 5:07", items: [
         { type: "text", ko: "새해 복 많이 받으세요. 올해도 행복하게 보내자", zh: "新年快樂。今年也要幸福地度過喔" }
       ]},
-      { sender: "doran", time: "오후 1:30", items: [
+      { sender: "doran", time: "오후 3:45", items: [
+        { type: "photo", src: "IMG_6958.JPG" },
+        { type: "photo", src: "IMG_6959.JPG" },
+        { type: "text", ko: "오늘 날씨 넘 좋다!! 마음도 따뜻해지는 날씨", zh: "今天天氣超級好！！連心都跟著暖起來的天氣" }
+      ]},
+      { sender: "doran", time: "오후 4:05", items: [
+        { type: "photo", src: "IMG_6960.JPG" },
+        { type: "photo", src: "IMG_6961.JPG" },
+        { type: "text", ko: "한달 전 모닝이 생일때 ㅎㅎ 모닝이 털이 곱슬곱슬 푸들유전자가 높은걸까??", zh: "一個月前 Morning 生日的時候 哈哈 Morning 的毛捲捲的 難道貴賓犬的基因比較高嗎？？" }
+      ]},
+      { sender: "doran", time: "오후 1:29", items: [
+        { type: "photo", src: "IMG_6962.JPG" },
         { type: "text", ko: "월요일에 쉬다니 꿈의 직장이다", zh: "星期一竟然放假 簡直是夢幻職場啊" }
       ]},
       { sender: "me", time: "오후 1:32", items: [
         { type: "text", ko: "창원 가고 있나요?", zh: "正要去昌原嗎？" }
       ]},
-      { sender: "doran", time: "오후 1:33", items: [
-        { type: "text", ko: "가족들이랑 밥 먹으면서 쉬는중 ㅎㅎ 창원 가진않고요", zh: "正跟家人吃飯休息中 哈哈 沒有去昌原喔" }
-      ]},
       { sender: "me", time: "오후 1:36", items: [
         { type: "text", ko: "엄마가 경기 보러 오는 날은 다 이겨요 🥰\n승리의 여신\n감사하다고 전달 해 주세요🥹🥹", zh: "媽媽來看比賽的日子全都會贏喔 🥰\n勝利女神\n請幫我轉達謝謝媽媽🥹🥹" }
       ]},
-      { sender: "doran", time: "오후 9:09", items: [
-        { type: "text", ko: "불금 어떻게 보내시는지..? 우린 열심히 경기준비 하고있다!!", zh: "大家星期五晚上怎麼度過呢..？我們正在認真準備比賽！！" }
+      { sender: "doran", time: "오후 8:50", items: [
+        { type: "photo", src: "IMG_6963.JPG" },
+        { type: "photo", src: "IMG_6964.JPG" },
+        { type: "photo", src: "IMG_6965.JPG" },
+        { type: "text", ko: "하하하하 얼마전에 바다가서 힐링 ㅎㅎ", zh: "哈哈哈哈 前陣子去海邊療癒了一下 哈哈" }
       ]},
       { sender: "me", time: "오후 9:16", items: [
         { type: "text", ko: "화이팅💕 홍콩에서 응원할게~ 홍콩에서 꼭 보자! 🚨", zh: "加油💕 我會在香港為你應援的~ 一定要在香港見面喔！🚨" }
@@ -762,29 +751,53 @@ const CHAT_DATA = [
     ]
   },
   {
-    date: "2026년 2월 22일 ~ 5월 10일",
+    date: "2026년 3월 2일 ~ 5월 10일",
     iso: "2026-05-05",
     rows: [
-      { sender: "doran", time: "오후 8:34", items: [
-        { type: "text", ko: "근데 모닝이 초상권 막 쓰면 모닝이도 기분나빠하려나 ㅠ 미안하네 갑자기", zh: "不過這樣隨便用 Morning 的肖像權，Morning 會不會也不開心啊 ㅠ 突然覺得有點抱歉" }
+      { sender: "doran", time: "오후 8:21", items: [
+        { type: "photo", src: "IMG_6966.JPG" },
+        { type: "photo", src: "IMG_6967.JPG" },
+        { type: "text", ko: "혼자 집에 남은 모닝이의 분노.. / 요놈 잡았다", zh: "獨自留在家裡的 Morning 的憤怒.. / 抓到這小傢伙了" }
       ]},
-      { sender: "me", time: "오후 8:34", items: [
-        { type: "text", ko: "물어 보든가 🤣", zh: "那你問問牠嘛 🤣" }
+      { sender: "me", time: "오후 8:39", items: [
+        { type: "text", ko: "제주도 재밌게 놀았나요? 😊", zh: "濟州島玩得開心嗎？😊" }
+      ]},
+      { sender: "doran", time: "오후 2:21", items: [
+        { type: "photo", src: "IMG_6968.JPG" },
+        { type: "photo", src: "IMG_6969.JPG" },
+        { type: "text", ko: "아까 날씨 좋아서 한강 다녀왔어 ㅎㅎ", zh: "剛才天氣很好所以去了漢江 哈哈" }
+      ]},
+      { sender: "doran", time: "오후 5:25", items: [
+        { type: "photo", src: "IMG_6970.JPG" },
+        { type: "photo", src: "IMG_6933.JPG" },
+        { type: "text", ko: "꽃구경 많이들 하셨나~~ 이건 좀 잘나왔다.. ㅋㅋㅋㅋ", zh: "大家都有去賞花嗎~~ 這張拍得挺不錯的.. ㅋㅋㅋㅋ" }
+      ]},
+      { sender: "me", time: "오후 5:45", items: [
+        { type: "text", ko: "너무 귀여워서 훔쳐가고 싶어ㅠㅠ", zh: "太可愛了真想偷抱走嗚嗚" }
+      ]},
+      { sender: "doran", time: "오후 6:02", items: [
+        { type: "photo", src: "IMG_6934.JPG" },
+        { type: "text", ko: "안뇽 옷이 좀 큰가.. 이제봤네", zh: "安安 衣服是不是有點大.. 現在才發現" }
       ]},
       { sender: "me", time: "오후 6:17", items: [
         { type: "text", ko: "요즘 새벽까지 랭크하는 거 봤어. 네가 정말 열심히 노력하고 더 잘하고 싶어하는 거 알아. 하지만 건강이 제일 중요하니까, 꼭 충분히 쉬고 밥도 잘 먹어. 화이팅!", zh: "看到你最近打排位打到凌晨。我知道你真的很努力，也想做得更好。但健康是最重要的，一定要充分休息、好好吃飯。加油！" }
       ]},
+      { sender: "doran", time: "오후 1:16", items: [
+        { type: "photo", src: "IMG_6935.JPG" },
+        { type: "photo", src: "IMG_6936.JPG" },
+        { type: "text", ko: "매니저님이 사격도 알려주심.. / 날 더워서 미용해써용", zh: "經紀人還教了我射擊.. / 天氣熱所以去美容剪毛了" }
+      ]},
+      { sender: "doran", time: "오후 9:34", items: [
+        { type: "photo", src: "IMG_6937.JPG" },
+        { type: "photo", src: "IMG_6938.JPG" },
+        { type: "text", ko: "-밥잘먹은사람- 배부루다", zh: "-好好吃飯的人- 好飽啊" }
+      ]},
       { sender: "me", time: "오후 2:10", items: [
         { type: "text", ko: "Dotori가 너의 방패가 될게. 너는 그저 반지와 검만 챙겨서 하고 싶은 대로 다 해", zh: "Dotori（小橡實粉絲）會成為你的盾牌。你只要帶上戒指和劍，放手去做你想做的一切吧" }
       ]},
-      { sender: "doran", time: "오후 4:53", items: [
-        { type: "text", ko: "어린이(?)날 어린이들 있나", zh: "兒童（？）節 這裡有小朋友嗎" }
-      ]},
-      { sender: "me", time: "오후 4:54", items: [
-        { type: "text", ko: "너야", zh: "就是你呀" }
-      ]},
       { sender: "doran", time: "오후 4:59", items: [
-        { type: "media", label: "🐶 穿粉紅小裙子的 모닝이" },
+        { type: "photo", src: "IMG_6939.JPG" },
+        { type: "photo", src: "IMG_6940.JPG" },
         { type: "text", ko: "우리집 어린이~~", zh: "我們家的小朋友~~" }
       ]},
       { sender: "me", time: "오후 5:03", items: [
@@ -793,36 +806,66 @@ const CHAT_DATA = [
     ]
   },
   {
-    date: "2026년 5월 22일 ~ 10월 17일",
+    date: "2026년 5월 21일 ~ 11월 1일",
     iso: "2026-06-14",
     rows: [
+      { sender: "doran", time: "오후 5:07", items: [
+        { type: "photo", src: "IMG_6941.JPG" },
+        { type: "photo", src: "IMG_6942.JPG" },
+        { type: "text", ko: "머리 짤랐슈 짬뽕 한그릇 먹고 들어왔다 ㅎㅅㅎ", zh: "剪頭髮囉 吃了一碗炒碼麵回來 嘻嘻" }
+      ]},
       { sender: "me", time: "오전 12:38", items: [
         { type: "text", ko: "Doran 행복하자. 최현준은 하고 싶은 건 다해라", zh: "Doran 要幸福喔。崔炫竣想做的事全部都去做吧" }
       ]},
+      { sender: "doran", time: "오후 6:18", items: [
+        { type: "photo", src: "IMG_6943.JPG" },
+        { type: "text", ko: "월요일 힘차게 보냈나 대원들", zh: "隊員們星期一有充滿活力地度過嗎" }
+      ]},
       { sender: "doran", time: "오후 3:39", items: [
-        { type: "text", ko: "낼 원주 오는사람~~? 음음 평일이라 바쁘긴하겠군! 난 먼저와서 이것저것 하고있다능", zh: "明天有要來原州的人嗎~~？嗯嗯 因為是平日應該很忙吧！我先過來做這做那的了" }
+        { type: "photo", src: "IMG_6944.JPG" },
+        { type: "text", ko: "낼 원주 오는사람~~?", zh: "明天有要來原州的人嗎~~？" }
       ]},
       { sender: "me", time: "오후 3:39", items: [
         { type: "text", ko: "Me, I come from Hong Kong", zh: "我！我從香港飛過來的" }
       ]},
-      { sender: "me", time: "오전 12:24", items: [
-        { type: "text", ko: "가족들과 함께 즐겁고 행복한 생일 보내시길 바랄게요! 편히 쉬신 뒤에 다음 경기 때 만나요!", zh: "希望你能和家人一起度過愉快又幸福的生日！好好休息之後，我們下一場比賽見吧！" }
+      { sender: "doran", time: "오후 11:53", items: [
+        { type: "photo", src: "IMG_6945.JPG" },
+        { type: "photo", src: "IMG_6946.JPG" },
+        { type: "photo", src: "IMG_6947.JPG" },
+        { type: "text", ko: "우리 모닝이 집에서 쾌차하시는중 / 상나이 또이 안 포", zh: "我們 Morning 正在家裡康復中 / （越南語）今天早上我吃了河粉" }
       ]},
-      { sender: "doran", time: "오후 2:24", items: [
-        { type: "text", ko: "좀전에 겨울노래를 우연히 들었는데 어느새 겨울이 코앞인거야 시간이야 항상 빨랐다지만 .. 올해는 뭔가 기억에 남는게 없더라고 ㅜㅜ", zh: "剛才偶然聽到冬天的歌曲，才發現冬天已經近在眼前了，雖然時間一直都過得很快.. 但今年好像沒什麼留在記憶裡的事 ㅜㅜ" }
+      { sender: "doran", time: "오전 1:16", items: [
+        { type: "photo", src: "IMG_6952.JPG" },
+        { type: "photo", src: "IMG_6913.JPG" },
+        { type: "photo", src: "IMG_6914.JPG" },
+        { type: "photo", src: "IMG_6915.JPG" },
+        { type: "photo", src: "IMG_6916.JPG" },
+        { type: "text", ko: "저번 에이블리 촬영때 한컷.. / 저녁먹고 산책!", zh: "上次 ABLY 拍攝時的一張.. / 吃完晚餐散步！" }
+      ]},
+      { sender: "doran", time: "오후 3:13", items: [
+        { type: "photo", src: "IMG_6917.JPG" },
+        { type: "photo", src: "IMG_6919.JPG" },
+        { type: "photo", src: "IMG_6920.JPG" },
+        { type: "photo", src: "IMG_6921.JPG" },
+        { type: "photo", src: "IMG_6922.JPG" },
+        { type: "text", ko: "본가 왔지~ 창원 공기 죠타아", zh: "回老家啦~ 昌原的空氣真好啊" }
       ]},
       { sender: "me", time: "오후 2:25", items: [
         { type: "text", ko: "아니야😭\n다 기억하고 있어", zh: "不是這樣的😭\n我們全都記著呢" }
       ]},
-      { sender: "doran", time: "오후 7:51", items: [
-        { type: "text", ko: "어 뭐야 원래 닉 뺏겼는데? 누구냐", zh: "呃 什麼啊 原本的暱稱被搶走了？是誰啊" }
-      ]},
-      { sender: "me", time: "오후 7:53", items: [
-        { type: "text", ko: "뺏길 수 있어요? 🤣", zh: "這也能被搶走的嗎？🤣" }
+      { sender: "doran", time: "오후 5:11", items: [
+        { type: "photo", src: "IMG_6924.JPG" },
+        { type: "photo", src: "IMG_6925.JPG" },
+        { type: "photo", src: "IMG_6926.JPG" },
+        { type: "photo", src: "IMG_6927.JPG" },
+        { type: "photo", src: "IMG_6928.JPG" },
+        { type: "text", ko: "리얼리티한 일상중의 모닝이 / 제주도란", zh: "寫實日常中的 Morning / 濟州 Doran" }
       ]},
       { sender: "doran", time: "오후 2:54", items: [
-        { type: "media", label: "🌇 美國窗邊側臉照" },
-        { type: "text", ko: "난 잘 지낸다..", zh: "我過得很好.." }
+        { type: "photo", src: "IMG_6930.JPG" },
+        { type: "photo", src: "IMG_6931.JPG" },
+        { type: "photo", src: "IMG_6932.JPG" },
+        { type: "text", ko: "난 잘 지낸다.. 유치원 가기 직전 모습이랭", zh: "我過得很好.. 聽說是去狗狗幼稚園前一刻的樣子" }
       ]},
       { sender: "me", time: "오후 3:01", items: [
         { type: "text", ko: "ㄱㄱㄱㄱㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇ", zh: "超超超超可愛啊啊啊啊啊啊啊" }
@@ -830,7 +873,7 @@ const CHAT_DATA = [
     ]
   },
   {
-    date: "2026년 11월 9일 ~ 11월 18일 (世界賽後感性道別)",
+    date: "2026년 11월 9일 ~ 11월 19일 (世界賽後感性道別)",
     iso: "2026-11-18",
     rows: [
       { sender: "me", time: "오후 11:49", items: [
@@ -873,6 +916,14 @@ function personalize(text) {
   return text.replaceAll('{이름}', userName);
 }
 
+function openViewer(src) {
+  const img = el('img');
+  img.src = src;
+  img.alt = '放大檢視照片';
+  $('#viewerContent').replaceChildren(img);
+  $('#viewer').showModal();
+}
+
 function saveHearts() {
   try { localStorage.setItem('pop-my-hearts', JSON.stringify([...hearts])); } catch {}
 }
@@ -912,7 +963,9 @@ function renderChat() {
       if (row.sender === 'doran') {
         const g = el('article', 'group');
         g.id = `msg-${dIdx}-${rIdx}`;
-        const av = el('div', 'avatar', '🐿️');
+        const av = el('img', 'avatar');
+        av.src = AVATAR_FILE;
+        av.onerror = () => { av.src = FALLBACK_SVG; };
         const meta = el('div', 'meta');
         meta.append(el('span', '', '최현준임'));
         const badge = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -927,8 +980,17 @@ function renderChat() {
           const key = `${dIdx}-${rIdx}-${pIdx}`;
           part.dataset.key = key;
 
-          if (item.type === 'media') {
-            part.append(el('div', 'media-tag', item.label));
+          if (item.type === 'photo') {
+            const pBtn = el('button', 'photo-btn');
+            pBtn.type = 'button';
+            const im = el('img');
+            im.src = item.src;
+            im.loading = 'lazy';
+            im.alt = 'Doran 分享的照片';
+            im.onerror = () => { pBtn.style.display = 'none'; };
+            pBtn.append(im);
+            pBtn.onclick = () => openViewer(item.src);
+            part.append(pBtn);
           } else {
             const b = el('div', 'bubble', personalize(item.ko));
             if (item.zh) b.append(el('div', 'zh-translation', personalize(item.zh)));
@@ -1017,6 +1079,28 @@ $('#filterModeBtn').onclick = () => {
   renderChat();
 };
 
+// 全部相簿檢視
+let galleryBuilt = false;
+$('#openGalleryBtn').onclick = () => {
+  $('#settings').close();
+  if (!galleryBuilt) {
+    const grid = $('#galleryGrid');
+    ALL_PHOTOS.forEach(src => {
+      const btn = el('button');
+      btn.type = 'button';
+      const im = el('img');
+      im.src = src;
+      im.loading = 'lazy';
+      im.onerror = () => { btn.style.display = 'none'; };
+      btn.append(im);
+      btn.onclick = () => openViewer(src);
+      grid.append(btn);
+    });
+    galleryBuilt = true;
+  }
+  $('#galleryDialog').showModal();
+};
+
 function runSearch() {
   const q = $('#query').value.trim().toLowerCase();
   const box = $('#searchResults');
@@ -1029,7 +1113,8 @@ function runSearch() {
   CHAT_DATA.forEach((day, dIdx) => {
     day.rows.forEach((row, rIdx) => {
       row.items.forEach((item) => {
-        const ko = personalize(item.ko || item.label || '');
+        if (item.type === 'photo') return;
+        const ko = personalize(item.ko || '');
         const zh = personalize(item.zh || '');
         if (ko.toLowerCase().includes(q) || zh.toLowerCase().includes(q)) {
           count++;
@@ -1073,7 +1158,8 @@ function renderHearts() {
     const btn = el('button', 'search-result');
     const who = row.sender === 'doran' ? '최현준임' : userName;
     btn.append(el('small', '', `${day.date} · ${who}`));
-    btn.append(el('div', '', `${personalize(item.ko || item.label)}\n${personalize(item.zh || '')}`));
+    const preview = item.type === 'photo' ? `[照片] ${item.src}` : `${personalize(item.ko)}\n${personalize(item.zh || '')}`;
+    btn.append(el('div', '', preview));
     btn.onclick = () => {
       $('#heartDialog').close();
       if (!$('#phone').hidden) {
